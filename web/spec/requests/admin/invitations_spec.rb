@@ -66,10 +66,10 @@ RSpec.describe "管理者サイトの招待管理", type: :request do
       context "閲覧者のとき" do
         let(:role) { :viewer }
 
-        it "ダッシュボードにリダイレクトする" do
+        it "403 を返す" do
           get new_admin_studio_invitation_path(studio)
 
-          expect(response).to redirect_to(admin_root_path)
+          expect(response).to have_http_status(:forbidden)
         end
       end
 
@@ -114,10 +114,10 @@ RSpec.describe "管理者サイトの招待管理", type: :request do
           }.not_to change(Invitation, :count)
         end
 
-        it "303 でダッシュボードにリダイレクトする" do
+        it "403 を返す" do
           post admin_studio_invitations_path(studio), params: valid_params
 
-          expect([ response.status, response.location ]).to eq [ 303, admin_root_url ]
+          expect(response).to have_http_status(:forbidden)
         end
       end
 
@@ -188,10 +188,10 @@ RSpec.describe "管理者サイトの招待管理", type: :request do
           expect(invitation.reload.canceled_at).to be_nil
         end
 
-        it "303 でダッシュボードにリダイレクトする" do
+        it "403 を返す" do
           patch cancel_admin_studio_invitation_path(studio, invitation)
 
-          expect([ response.status, response.location ]).to eq [ 303, admin_root_url ]
+          expect(response).to have_http_status(:forbidden)
         end
       end
 

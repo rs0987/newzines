@@ -30,6 +30,7 @@ class Studios::BaseController < ApplicationController
     end
 
     def account_not_authorized
-      redirect_back_or_to studio_root_path(@studio.slug), alert: "この操作を行う権限がありません", status: :see_other
+      # 元の画面へリダイレクトすると、ブラウザの戻るで開き直したときに、同じ URL へのリダイレクトが繰り返されるので、render を使う
+      render "studios/errors/forbidden", status: :forbidden
     end
 end

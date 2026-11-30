@@ -1,0 +1,9 @@
+<% content_for :title, "権限がありません" %>
+
+<%= component :page_layout, title: "権限がありません" do %>
+  <div class="flex flex-col items-start gap-4">
+    <p>この操作を行う権限がありません。</p>
+
+    <%= link_to "ダッシュボードへ戻る", studio_root_path(@studio.slug), class: "btn" %>
+  </div>
+<% end %>
