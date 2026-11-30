@@ -21,6 +21,7 @@ class Admin::BaseController < ApplicationController
     end
 
     def administrator_not_authorized
-      redirect_back_or_to admin_root_path, alert: "この操作を行う権限がありません", status: :see_other
+      # 元の画面へリダイレクトすると、ブラウザの戻るで開き直したときに、同じ URL へのリダイレクトが繰り返されるので、render を使う
+      render "admin/errors/forbidden", status: :forbidden
     end
 end

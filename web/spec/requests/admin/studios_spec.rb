@@ -110,10 +110,10 @@ RSpec.describe "管理者サイトのスタジオ管理", type: :request do
       context "閲覧者のとき" do
         let(:role) { :viewer }
 
-        it "ダッシュボードにリダイレクトする" do
+        it "403 を返す" do
           get new_admin_studio_path
 
-          expect(response).to redirect_to(admin_root_path)
+          expect(response).to have_http_status(:forbidden)
         end
       end
 
@@ -158,10 +158,10 @@ RSpec.describe "管理者サイトのスタジオ管理", type: :request do
           }.not_to change(Studio, :count)
         end
 
-        it "303 でダッシュボードにリダイレクトする" do
+        it "403 を返す" do
           post admin_studios_path, params: valid_params
 
-          expect([ response.status, response.location ]).to eq [ 303, admin_root_url ]
+          expect(response).to have_http_status(:forbidden)
         end
       end
 
@@ -220,10 +220,10 @@ RSpec.describe "管理者サイトのスタジオ管理", type: :request do
       context "閲覧者のとき" do
         let(:role) { :viewer }
 
-        it "ダッシュボードにリダイレクトする" do
+        it "403 を返す" do
           get edit_admin_studio_path(studio)
 
-          expect(response).to redirect_to(admin_root_path)
+          expect(response).to have_http_status(:forbidden)
         end
       end
 
@@ -269,10 +269,10 @@ RSpec.describe "管理者サイトのスタジオ管理", type: :request do
           expect(studio.reload.name).to eq "映画好きの集まり"
         end
 
-        it "303 でダッシュボードにリダイレクトする" do
+        it "403 を返す" do
           patch admin_studio_path(studio), params: valid_params
 
-          expect([ response.status, response.location ]).to eq [ 303, admin_root_url ]
+          expect(response).to have_http_status(:forbidden)
         end
       end
 
@@ -349,10 +349,10 @@ RSpec.describe "管理者サイトのスタジオ管理", type: :request do
           expect(Studio.exists?(studio.id)).to be true
         end
 
-        it "303 でダッシュボードにリダイレクトする" do
+        it "403 を返す" do
           delete admin_studio_path(studio)
 
-          expect([ response.status, response.location ]).to eq [ 303, admin_root_url ]
+          expect(response).to have_http_status(:forbidden)
         end
       end
 

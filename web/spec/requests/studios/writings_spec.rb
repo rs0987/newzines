@@ -33,10 +33,10 @@ RSpec.describe "スタジオサイトのページ内容編集", type: :request d
         sign_in other_writer.account
       end
 
-      it "303 でスタジオのトップにリダイレクトする" do
+      it "403 を返す" do
         get edit_studio_zine_page_writing_path(studio.slug, zine, page)
 
-        expect([ response.status, response.location ]).to eq [ 303, studio_root_url(studio.slug) ]
+        expect(response).to have_http_status(:forbidden)
       end
     end
   end
