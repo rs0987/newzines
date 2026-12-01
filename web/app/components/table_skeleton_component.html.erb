@@ -1,0 +1,19 @@
+<table class="table table-sm" aria-hidden="true">
+  <thead>
+    <tr>
+      <% @columns.times do %>
+        <th><div class="skeleton h-3 w-24"></div></th>
+      <% end %>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @rows.times do %>
+      <tr>
+        <% @columns.times do %>
+          <td><div class="skeleton h-3 w-1/2"></div></td>
+        <% end %>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
