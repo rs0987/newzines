@@ -1,0 +1,28 @@
+<%= turbo_frame_tag "my_reviewing_pages" do %>
+  <% if @pages.any? %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>タイトル</th>
+          <th>ZINE</th>
+          <th>担当ライター</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @pages.each do |reviewing_page| %>
+          <tr>
+            <td>
+              <%= link_to decorate(reviewing_page).display_title, studio_zine_page_path(@studio.slug, reviewing_page.zine, reviewing_page), data: { turbo_frame: "_top" }, class: "link" %>
+            </td>
+
+            <td><%= reviewing_page.zine.title %></td>
+            <td><%= reviewing_page.writer.account.username %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>自分が責任編集者の未確認のページはありません。</p>
+  <% end %>
+<% end %>
