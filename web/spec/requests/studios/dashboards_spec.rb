@@ -39,6 +39,13 @@ RSpec.describe "スタジオサイトのトップ", type: :request do
           html = Nokogiri::HTML(response.body)
           expect(html.at_css("turbo-frame#my_reviewing_pages")["src"]).to eq studio_dashboard_my_reviewing_pages_path(studio.slug)
         end
+
+        it "自分が責任編集者の未発行の ZINE を読み込む" do
+          get studio_root_path(studio.slug)
+
+          html = Nokogiri::HTML(response.body)
+          expect(html.at_css("turbo-frame#my_unpublished_zines")["src"]).to eq studio_dashboard_my_unpublished_zines_path(studio.slug)
+        end
       end
 
       context "スタジオに所属していないとき" do
