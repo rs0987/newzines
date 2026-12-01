@@ -1,3 +1,11 @@
 <% content_for :title, "ダッシュボード" %>
 
-<%= component :page_layout, title: "ダッシュボード" %>
+<%= component :page_layout, title: "ダッシュボード" do %>
+  <%= component :card, title: "自分が担当の未完了のページ" do %>
+    <div class="h-36 overflow-y-auto">
+      <%= turbo_frame_tag "my_draft_pages", src: studio_dashboard_my_draft_pages_path(@studio.slug), loading: :lazy do %>
+        <span class="loading loading-spinner"></span>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

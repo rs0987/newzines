@@ -18,6 +18,10 @@ Rails.application.routes.draw do
 
   scope "studios/:studio_slug", module: :studios, as: :studio do
     root "dashboards#show"
+    namespace :dashboard do
+      resources :my_draft_pages, only: %i[index]
+    end
+
     resources :memberships, only: %i[index edit update]
     resources :invitations, only: %i[index new create] do
       member { patch :cancel }

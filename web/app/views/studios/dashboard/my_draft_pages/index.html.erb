@@ -1,0 +1,26 @@
+<%= turbo_frame_tag "my_draft_pages" do %>
+  <% if @pages.any? %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>タイトル</th>
+          <th>ZINE</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @pages.each do |draft_page| %>
+          <tr>
+            <td>
+              <%= link_to decorate(draft_page).display_title, studio_zine_page_path(@studio.slug, draft_page.zine, draft_page), data: { turbo_frame: "_top" }, class: "link" %>
+            </td>
+
+            <td><%= draft_page.zine.title %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>自分が担当の未完了のページはありません。</p>
+  <% end %>
+<% end %>
