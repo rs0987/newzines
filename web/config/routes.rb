@@ -21,6 +21,7 @@ Rails.application.routes.draw do
     namespace :dashboard do
       resources :my_draft_pages, only: %i[index]
       resources :my_reviewing_pages, only: %i[index]
+      resources :my_unpublished_zines, only: %i[index]
     end
 
     resources :memberships, only: %i[index edit update]
