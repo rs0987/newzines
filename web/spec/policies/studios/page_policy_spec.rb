@@ -22,7 +22,7 @@ RSpec.describe Studios::PagePolicy do
     end
   end
 
-  permissions :create?, :update?, :destroy? do
+  permissions :create?, :destroy?, :update? do
     context "スタジオのメンバーのとき" do
       let(:writer) { create(:studio_membership, studio:, role: :member).writer }
 

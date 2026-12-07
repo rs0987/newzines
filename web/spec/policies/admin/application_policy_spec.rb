@@ -13,7 +13,7 @@ RSpec.describe Admin::ApplicationPolicy do
     end
   end
 
-  permissions :create?, :update?, :destroy? do
+  permissions :create?, :destroy?, :update? do
     it "閲覧者には許可しない" do
       expect(described_class).not_to permit(build(:administrator, role: :viewer), :record)
     end

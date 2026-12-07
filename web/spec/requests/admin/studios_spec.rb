@@ -17,7 +17,8 @@ RSpec.describe "管理者サイトのスタジオ管理", type: :request do
 
       context "閲覧者のとき" do
         let(:role) { :viewer }
-        let!(:studio) { create(:studio, name: "映画好きの集まり", slug: "cinema01") }
+
+        before { create(:studio, name: "映画好きの集まり", slug: "cinema01") }
 
         it "スタジオ一覧を表示する" do
           get admin_studios_path

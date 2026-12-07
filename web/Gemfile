@@ -57,6 +57,12 @@ group :development, :test do
   # Shopify Ruby styling [https://github.com/Shopify/ruby-style-guide]
   gem "rubocop-shopify", require: false
 
+  # RuboCop extensions for Rails, RSpec and factory_bot
+  gem "rubocop-factory_bot", require: false
+  gem "rubocop-rails", require: false
+  gem "rubocop-rspec", require: false
+  gem "rubocop-rspec_rails", require: false
+
   # Testing framework [https://github.com/rspec/rspec-rails]
   gem "rspec-rails"
 

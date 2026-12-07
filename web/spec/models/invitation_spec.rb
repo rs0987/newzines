@@ -123,7 +123,7 @@ RSpec.describe Invitation, type: :model do
 
   describe "role" do
     it "指定しなければメンバーになる" do
-      invitation = Invitation.new
+      invitation = described_class.new
 
       expect(invitation.role).to eq "member"
     end
@@ -139,13 +139,13 @@ RSpec.describe Invitation, type: :model do
     it "作成すると発行され、そのトークンで検索できる" do
       invitation = create(:invitation, studio:, inviter:, username: "writer01")
 
-      expect(Invitation.find_by_token(invitation.token)).to eq invitation
+      expect(described_class.find_by_token(invitation.token)).to eq invitation
     end
 
     it "保存されないため、読み込み直すと参照できない" do
       invitation = create(:invitation, studio:, inviter:, username: "writer01")
 
-      expect(Invitation.find(invitation.id).token).to be_nil
+      expect(described_class.find(invitation.id).token).to be_nil
     end
   end
 
