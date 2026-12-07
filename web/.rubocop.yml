@@ -1,6 +1,12 @@
 # Shopify Ruby styling [https://shopify.github.io/ruby-style-guide/]
 inherit_gem: { rubocop-shopify: rubocop.yml }
 
+plugins:
+  - rubocop-factory_bot
+  - rubocop-rails
+  - rubocop-rspec
+  - rubocop-rspec_rails
+
 inherit_mode:
   merge:
     - Exclude
