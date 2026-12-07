@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe Page, type: :model do
@@ -102,7 +104,7 @@ RSpec.describe Page, type: :model do
       other_zine_page = create(:page, zine: other_zine, writer:, title: "読書の秋")
       second_page = create(:page, zine:, writer:, title: "秋の名画座")
 
-      expect([ first_page.position, second_page.position, other_zine_page.position ]).to eq [ 1, 2, 1 ]
+      expect([first_page.position, second_page.position, other_zine_page.position]).to eq [1, 2, 1]
     end
   end
 

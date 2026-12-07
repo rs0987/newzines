@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe "スタジオサイトのネタのアーカイブ", type: :request do
@@ -29,7 +31,7 @@ RSpec.describe "スタジオサイトのネタのアーカイブ", type: :reques
       it "303 でネタ帳の一覧にリダイレクトする" do
         post studio_idea_archive_path(studio.slug, idea)
 
-        expect([ response.status, response.location ]).to eq [ 303, studio_ideas_url(studio.slug) ]
+        expect([response.status, response.location]).to eq [303, studio_ideas_url(studio.slug)]
       end
     end
   end
@@ -57,7 +59,7 @@ RSpec.describe "スタジオサイトのネタのアーカイブ", type: :reques
       it "303 でネタ帳のアーカイブにリダイレクトする" do
         delete studio_idea_archive_path(studio.slug, idea)
 
-        expect([ response.status, response.location ]).to eq [ 303, studio_archived_ideas_url(studio.slug) ]
+        expect([response.status, response.location]).to eq [303, studio_archived_ideas_url(studio.slug)]
       end
     end
   end

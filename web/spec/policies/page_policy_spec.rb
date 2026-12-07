@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe PagePolicy do
@@ -13,7 +15,7 @@ RSpec.describe PagePolicy do
 
       pages = described_class::Scope.new(nil, Page).resolve
 
-      expect(pages.map(&:title)).to eq [ "発行済み・確定" ]
+      expect(pages.map(&:title)).to eq ["発行済み・確定"]
     end
   end
 end

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe Studios::ZinePolicy do
@@ -131,7 +133,7 @@ RSpec.describe Studios::ZinePolicy do
 
       zines = described_class::Scope.new(writer.account, Zine).resolve
 
-      expect(zines).to eq [ own_zine ]
+      expect(zines).to eq [own_zine]
     end
 
     it "ライターではないアカウントには何も返さない" do

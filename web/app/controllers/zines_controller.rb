@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class ZinesController < PublicController
   ZINES_PER_PAGE = 10
 

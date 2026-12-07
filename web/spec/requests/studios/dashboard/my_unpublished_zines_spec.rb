@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe "スタジオサイトのダッシュボードの自分が責任編集者の未発行の ZINE", type: :request do

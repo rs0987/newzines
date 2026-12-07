@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe "スタジオサイトの ZINE の発行", type: :request do
@@ -30,7 +32,7 @@ RSpec.describe "スタジオサイトの ZINE の発行", type: :request do
       it "303 で ZINE の詳細にリダイレクトする" do
         post studio_zine_publication_path(studio.slug, zine)
 
-        expect([ response.status, response.location ]).to eq [ 303, studio_zine_url(studio.slug, zine) ]
+        expect([response.status, response.location]).to eq [303, studio_zine_url(studio.slug, zine)]
       end
     end
   end
@@ -58,7 +60,7 @@ RSpec.describe "スタジオサイトの ZINE の発行", type: :request do
       it "303 で ZINE の詳細にリダイレクトする" do
         delete studio_zine_publication_path(studio.slug, zine)
 
-        expect([ response.status, response.location ]).to eq [ 303, studio_zine_url(studio.slug, zine) ]
+        expect([response.status, response.location]).to eq [303, studio_zine_url(studio.slug, zine)]
       end
     end
   end

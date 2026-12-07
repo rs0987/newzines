@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class CreateStudios < ActiveRecord::Migration[8.1]
   def change
     create_table :studios do |t|

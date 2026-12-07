@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe IdeaCellComponent, type: :component do
@@ -11,7 +13,7 @@ RSpec.describe IdeaCellComponent, type: :component do
       html = render_inline(described_class.new(idea:, field: "title"))
 
       link = html.at_css("turbo-frame#title_idea_#{idea.id} a")
-      expect([ link.text.squish, link["href"] ]).to eq [ "夏の名画座", "/studios/cinema01/ideas/#{idea.id}/edit?field=title" ]
+      expect([link.text.squish, link["href"]]).to eq ["夏の名画座", "/studios/cinema01/ideas/#{idea.id}/edit?field=title"]
     end
 
     it "ネタの指定したフィールドが空なら、何のフィールドかを表示する" do

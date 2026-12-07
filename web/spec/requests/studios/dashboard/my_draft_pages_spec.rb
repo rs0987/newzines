@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe "スタジオサイトのダッシュボードの自分が担当の未完了のページ", type: :request do

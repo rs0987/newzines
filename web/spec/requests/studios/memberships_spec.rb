@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe "スタジオサイトのメンバー", type: :request do
@@ -27,7 +29,7 @@ RSpec.describe "スタジオサイトのメンバー", type: :request do
         get studio_memberships_path(studio.slug)
 
         rows = Nokogiri::HTML(response.body).css("table#memberships tbody tr").map { |row| row.css("td").first(2).map { |cell| cell.text.squish } }
-        expect(rows).to eq [ %w[writer01 メンバー], %w[owner01 オーナー] ]
+        expect(rows).to eq [%w[writer01 メンバー], %w[owner01 オーナー]]
       end
     end
   end
@@ -74,7 +76,7 @@ RSpec.describe "スタジオサイトのメンバー", type: :request do
       it "303 でメンバー一覧にリダイレクトする" do
         patch studio_membership_path(studio.slug, studio_membership), params: valid_params
 
-        expect([ response.status, response.location ]).to eq [ 303, studio_memberships_url(studio.slug) ]
+        expect([response.status, response.location]).to eq [303, studio_memberships_url(studio.slug)]
       end
     end
   end

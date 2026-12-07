@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe PageLayoutComponent, type: :component do
@@ -20,7 +22,7 @@ RSpec.describe PageLayoutComponent, type: :component do
       "本文"
     end
 
-    expect(html.css("nav li").map { |item| item.text.squish }).to eq [ "スタジオ一覧", "映画好きの集まり" ]
+    expect(html.css("nav li").map { |item| item.text.squish }).to eq ["スタジオ一覧", "映画好きの集まり"]
   end
 
   it "path を渡さない breadcrumb を、今のページとして示す" do

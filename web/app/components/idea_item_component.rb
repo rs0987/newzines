@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class IdeaItemComponent < ApplicationComponent
   def initialize(idea:, editing_field: nil)
     unless editing_field.nil? || Idea::EDITABLE_ATTRIBUTES.include?(editing_field)

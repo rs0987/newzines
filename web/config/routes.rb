@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 Rails.application.routes.draw do
   devise_for :administrators, path: "admin", controllers: { sessions: "admin/sessions" }
   devise_for :accounts, path: "studios", controllers: { sessions: "studios/sessions" }

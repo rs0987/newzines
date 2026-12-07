@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class CreateZines < ActiveRecord::Migration[8.1]
   def change
     create_table :zines do |t|

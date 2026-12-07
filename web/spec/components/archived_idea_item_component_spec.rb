@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe ArchivedIdeaItemComponent, type: :component do
@@ -17,10 +19,10 @@ RSpec.describe ArchivedIdeaItemComponent, type: :component do
 
     html = render_inline(described_class.new(idea:))
 
-    forms = html.css("form").map { |form| [ form.at_css("button")["aria-label"], form["action"], form.at_css("input[name='_method']")["value"] ] }
+    forms = html.css("form").map { |form| [form.at_css("button")["aria-label"], form["action"], form.at_css("input[name='_method']")["value"]] }
     expect(forms).to eq [
-      [ "一覧に戻す", "/studios/cinema01/ideas/#{idea.id}/archive", "delete" ],
-      [ "削除", "/studios/cinema01/ideas/archived/#{idea.id}", "delete" ]
+      ["一覧に戻す", "/studios/cinema01/ideas/#{idea.id}/archive", "delete"],
+      ["削除", "/studios/cinema01/ideas/archived/#{idea.id}", "delete"]
     ]
   end
 end

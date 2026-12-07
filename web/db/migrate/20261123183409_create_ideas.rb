@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class CreateIdeas < ActiveRecord::Migration[8.1]
   def change
     create_table :ideas do |t|

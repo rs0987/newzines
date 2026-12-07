@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe ZinePolicy do
@@ -20,7 +22,7 @@ RSpec.describe ZinePolicy do
 
       zines = described_class::Scope.new(nil, Zine).resolve
 
-      expect(zines).to eq [ published_zine ]
+      expect(zines).to eq [published_zine]
     end
   end
 end

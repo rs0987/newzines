@@ -1,8 +1,10 @@
+# frozen_string_literal: true
+
 class Admin::InvitationsController < Admin::BaseController
   before_action :set_studio
 
   def index
-    @invitations = policy_scope([ :admin, @studio.invitations ])
+    @invitations = policy_scope([:admin, @studio.invitations])
                      .includes(:inviter_administrator, inviter_writer: :account)
                      .order(created_at: :desc)
                      .page(params[:page])
@@ -10,12 +12,12 @@ class Admin::InvitationsController < Admin::BaseController
 
   def new
     @invitation = @studio.invitations.build
-    authorize [ :admin, @invitation ]
+    authorize [:admin, @invitation]
   end
 
   def create
     @invitation = @studio.invitations.build(invitation_params.merge(inviter: current_administrator, role: :owner))
-    authorize [ :admin, @invitation ]
+    authorize [:admin, @invitation]
 
     if @invitation.save
       render :create
@@ -26,7 +28,7 @@ class Admin::InvitationsController < Admin::BaseController
 
   def cancel
     @invitation = @studio.invitations.find(params.expect(:id))
-    authorize [ :admin, @invitation ]
+    authorize [:admin, @invitation]
 
     if @invitation.pending?
       @invitation.cancel!
@@ -38,11 +40,11 @@ class Admin::InvitationsController < Admin::BaseController
 
   private
 
-    def set_studio
-      @studio = Studio.find(params.expect(:studio_id))
-    end
+  def set_studio
+    @studio = Studio.find(params.expect(:studio_id))
+  end
 
-    def invitation_params
-      params.expect(invitation: %i[username])
-    end
+  def invitation_params
+    params.expect(invitation: %i[username])
+  end
 end

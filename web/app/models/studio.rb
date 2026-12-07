@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class Studio < ApplicationRecord
   has_many :invitations, dependent: :destroy
   has_many :studio_memberships, dependent: :destroy
@@ -10,9 +12,9 @@ class Studio < ApplicationRecord
   normalizes :slug, with: ->(slug) { slug.strip.downcase }
 
   validates :name, presence: true,
-                   length: { maximum: 30 }
+    length: { maximum: 30 }
   validates :slug, presence: true,
-                   length: { maximum: 30 },
-                   uniqueness: true,
-                   format: { with: /\A[a-z0-9]+\z/ }
+    length: { maximum: 30 },
+    uniqueness: true,
+    format: { with: /\A[a-z0-9]+\z/ }
 end

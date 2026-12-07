@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class IdeaListComponent < ApplicationComponent
   class TabComponent < ApplicationComponent
     COLORS = {
@@ -14,8 +16,8 @@ class IdeaListComponent < ApplicationComponent
 
     def call
       link_to @name, @path,
-              class: [ "tab border-base-300 [--tab-border-color:var(--color-base-300)]", @color_class, { "tab-active" => @current } ],
-              aria: { current: ("page" if @current) }
+        class: ["tab border-base-300 [--tab-border-color:var(--color-base-300)]", @color_class, { "tab-active" => @current }],
+        aria: { current: ("page" if @current) }
     end
   end
 

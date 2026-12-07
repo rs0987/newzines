@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class ChangeRoleNullAndDefaultOnInvitations < ActiveRecord::Migration[8.1]
   def change
     change_column_null :invitations, :role, false

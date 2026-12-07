@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe IdeaItemComponent, type: :component do
@@ -18,7 +20,7 @@ RSpec.describe IdeaItemComponent, type: :component do
     html = render_inline(described_class.new(idea:))
 
     form = html.at_css("form:has(button)")
-    expect([ form.at_css("button")["aria-label"], form["action"] ]).to eq [ "アーカイブ", "/studios/#{studio.slug}/ideas/#{idea.id}/archive" ]
+    expect([form.at_css("button")["aria-label"], form["action"]]).to eq ["アーカイブ", "/studios/#{studio.slug}/ideas/#{idea.id}/archive"]
   end
 
   describe "editing_field" do

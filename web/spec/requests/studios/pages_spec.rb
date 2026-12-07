@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe "スタジオサイトのページ管理", type: :request do
@@ -82,7 +84,7 @@ RSpec.describe "スタジオサイトのページ管理", type: :request do
           post studio_zine_pages_path(studio.slug, zine), params: valid_params
 
           page = zine.pages.last
-          expect([ page.writer, page.note ]).to eq [ writer, "夏に観た映画を 1 本紹介してください" ]
+          expect([page.writer, page.note]).to eq [writer, "夏に観た映画を 1 本紹介してください"]
         end
 
         it "追加したページの詳細画面にリダイレクトする" do
@@ -146,7 +148,7 @@ RSpec.describe "スタジオサイトのページ管理", type: :request do
           patch studio_zine_page_path(studio.slug, zine, page), params: valid_params
 
           page.reload
-          expect([ page.writer, page.note ]).to eq [ other_writer, "秋に観た映画を 1 本紹介してください" ]
+          expect([page.writer, page.note]).to eq [other_writer, "秋に観た映画を 1 本紹介してください"]
         end
 
         it "ページの詳細画面にリダイレクトする" do
@@ -189,7 +191,7 @@ RSpec.describe "スタジオサイトのページ管理", type: :request do
       it "303 でページの一覧にリダイレクトする" do
         delete studio_zine_page_path(studio.slug, zine, page)
 
-        expect([ response.status, response.location ]).to eq [ 303, studio_zine_pages_url(studio.slug, zine) ]
+        expect([response.status, response.location]).to eq [303, studio_zine_pages_url(studio.slug, zine)]
       end
     end
   end
@@ -218,7 +220,7 @@ RSpec.describe "スタジオサイトのページ管理", type: :request do
       it "303 でページの詳細画面にリダイレクトする" do
         patch submit_studio_zine_page_path(studio.slug, zine, page)
 
-        expect([ response.status, response.location ]).to eq [ 303, studio_zine_page_url(studio.slug, zine, page) ]
+        expect([response.status, response.location]).to eq [303, studio_zine_page_url(studio.slug, zine, page)]
       end
 
       it "タイトルが空なら、下書きのままにする" do
@@ -282,7 +284,7 @@ RSpec.describe "スタジオサイトのページ管理", type: :request do
 
         patch confirm_studio_zine_page_path(studio.slug, zine, page)
 
-        expect([ response.status, response.location ]).to eq [ 303, studio_zine_page_url(studio.slug, zine, page) ]
+        expect([response.status, response.location]).to eq [303, studio_zine_page_url(studio.slug, zine, page)]
       end
     end
   end
@@ -310,7 +312,7 @@ RSpec.describe "スタジオサイトのページ管理", type: :request do
       it "303 でページの詳細画面にリダイレクトする" do
         patch send_back_studio_zine_page_path(studio.slug, zine, page)
 
-        expect([ response.status, response.location ]).to eq [ 303, studio_zine_page_url(studio.slug, zine, page) ]
+        expect([response.status, response.location]).to eq [303, studio_zine_page_url(studio.slug, zine, page)]
       end
     end
   end

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class DialogComponent < ApplicationComponent
   def initialize(id:, title:)
     @id = id
@@ -6,7 +8,7 @@ class DialogComponent < ApplicationComponent
 
   private
 
-    def title_id
-      "#{@id}-title"
-    end
+  def title_id
+    "#{@id}-title"
+  end
 end

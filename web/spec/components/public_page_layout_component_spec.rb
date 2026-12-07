@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe PublicPageLayoutComponent, type: :component do
@@ -20,7 +22,7 @@ RSpec.describe PublicPageLayoutComponent, type: :component do
     end
 
     link = html.at_css("a")
-    expect([ link["href"], link.text.squish ]).to eq [ "/", "‹ ホームに戻る" ]
+    expect([link["href"], link.text.squish]).to eq ["/", "‹ ホームに戻る"]
   end
 
   it "back を渡さなければ、戻るリンクを表示しない" do

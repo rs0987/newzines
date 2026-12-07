@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe Studios::PagePolicy do
@@ -145,7 +147,7 @@ RSpec.describe Studios::PagePolicy do
 
       pages = described_class::Scope.new(writer.account, Page).resolve
 
-      expect(pages).to eq [ own_page ]
+      expect(pages).to eq [own_page]
     end
   end
 end

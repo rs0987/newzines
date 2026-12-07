@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module ApplicationHelper
   def component(name, *args, **kwargs, &block)
     component_class = "#{name.to_s.camelize}Component".constantize

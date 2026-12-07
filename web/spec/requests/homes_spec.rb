@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe "公開サイトのホーム", type: :request do
@@ -10,7 +12,7 @@ RSpec.describe "公開サイトのホーム", type: :request do
       get root_path
 
       titles = Nokogiri::HTML(response.body).css("h3").map(&:text)
-      expect(titles).to eq [ "映画の夏", "映画の春" ]
+      expect(titles).to eq ["映画の夏", "映画の春"]
     end
 
     it "未発行の ZINE は表示しない" do

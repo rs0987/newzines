@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module UsernameAuthenticatable
   extend ActiveSupport::Concern
   include HasUsername

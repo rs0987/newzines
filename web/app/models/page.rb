@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class Page < ApplicationRecord
   include NormalizesLineBreaks
 
@@ -9,7 +11,7 @@ class Page < ApplicationRecord
   normalizes_line_breaks :body, :note
 
   validates :title, presence: { unless: :draft? },
-                    length: { maximum: 30 }
+    length: { maximum: 30 }
   validates :body, length: { maximum: 800 }
   validates :note, length: { maximum: 200 }
 
@@ -17,7 +19,7 @@ class Page < ApplicationRecord
 
   private
 
-    def place_at_end
-      self.position = (zine.pages.maximum(:position) || 0) + 1
-    end
+  def place_at_end
+    self.position = (zine.pages.maximum(:position) || 0) + 1
+  end
 end

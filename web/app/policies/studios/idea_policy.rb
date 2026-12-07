@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class Studios::IdeaPolicy < Studios::ApplicationPolicy
   def create?
     studio_member?
@@ -19,7 +21,7 @@ class Studios::IdeaPolicy < Studios::ApplicationPolicy
 
   private
 
-    def studio_member?
-      record.studio.studio_memberships.exists?(writer: user.writer)
-    end
+  def studio_member?
+    record.studio.studio_memberships.exists?(writer: user.writer)
+  end
 end

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class FormControlComponent < ApplicationComponent
   def initialize(form, attribute, label: nil, hint: nil)
     @form = form
@@ -7,22 +9,22 @@ class FormControlComponent < ApplicationComponent
   end
 
   def aria
-    described_by = [ (hint_id if @hint), (error_id if errors.any?) ].compact
+    described_by = [(hint_id if @hint), (error_id if errors.any?)].compact
 
     { describedby: described_by.join(" ").presence, invalid: (true if errors.any?) }
   end
 
   private
 
-    def hint_id
-      @form.field_id(@attribute, :hint)
-    end
+  def hint_id
+    @form.field_id(@attribute, :hint)
+  end
 
-    def error_id
-      @form.field_id(@attribute, :error)
-    end
+  def error_id
+    @form.field_id(@attribute, :error)
+  end
 
-    def errors
-      @form.object&.errors&.full_messages_for(@attribute) || []
-    end
+  def errors
+    @form.object&.errors&.full_messages_for(@attribute) || []
+  end
 end

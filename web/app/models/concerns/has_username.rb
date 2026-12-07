@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module HasUsername
   extend ActiveSupport::Concern
 
@@ -5,7 +7,7 @@ module HasUsername
     normalizes :username, with: ->(username) { username.strip.downcase }
 
     validates :username, presence: true,
-                         length: { maximum: 30 },
-                         format: { with: /\A[a-z0-9]+\z/ }
+      length: { maximum: 30 },
+      format: { with: /\A[a-z0-9]+\z/ }
   end
 end

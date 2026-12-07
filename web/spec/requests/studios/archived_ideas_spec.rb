@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe "スタジオサイトのネタ帳のアーカイブ", type: :request do
@@ -25,7 +27,7 @@ RSpec.describe "スタジオサイトのネタ帳のアーカイブ", type: :req
         get studio_archived_ideas_path(studio.slug)
 
         titles = Nokogiri::HTML(response.body).css("dl#ideas dt").map { |title| title.text.squish }
-        expect(titles).to eq [ "アーカイブしたネタ" ]
+        expect(titles).to eq ["アーカイブしたネタ"]
       end
 
       it "アーカイブしたネタが無ければ、無いことを表示する" do
@@ -65,7 +67,7 @@ RSpec.describe "スタジオサイトのネタ帳のアーカイブ", type: :req
 
         delete studio_archived_idea_path(studio.slug, idea)
 
-        expect([ response.status, response.location ]).to eq [ 303, studio_archived_ideas_url(studio.slug) ]
+        expect([response.status, response.location]).to eq [303, studio_archived_ideas_url(studio.slug)]
       end
 
       it "アーカイブしていないネタなら、削除せずに 404 を返す" do
@@ -73,7 +75,7 @@ RSpec.describe "スタジオサイトのネタ帳のアーカイブ", type: :req
 
         delete studio_archived_idea_path(studio.slug, idea)
 
-        expect([ response.status, Idea.exists?(idea.id) ]).to eq [ 404, true ]
+        expect([response.status, Idea.exists?(idea.id)]).to eq [404, true]
       end
     end
   end

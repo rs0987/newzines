@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe "スタジオサイトのネタ帳", type: :request do
@@ -26,7 +28,7 @@ RSpec.describe "スタジオサイトのネタ帳", type: :request do
         get studio_ideas_path(studio.slug)
 
         titles = Nokogiri::HTML(response.body).css("dl#ideas dt").map { |title| title.text.squish }
-        expect(titles).to eq [ "一覧のネタ" ]
+        expect(titles).to eq ["一覧のネタ"]
       end
     end
   end
@@ -47,7 +49,7 @@ RSpec.describe "スタジオサイトのネタ帳", type: :request do
         post studio_ideas_path(studio.slug), headers: turbo_stream_headers
 
         idea = studio.ideas.last
-        expect([ idea.writer, idea.title, idea.body ]).to eq [ writer, nil, nil ]
+        expect([idea.writer, idea.title, idea.body]).to eq [writer, nil, nil]
       end
 
       it "タイトルを入力欄にした行を、Turbo Stream でリストの末尾に足す" do
@@ -105,11 +107,11 @@ RSpec.describe "スタジオサイトのネタ帳", type: :request do
 
       it "指定したフィールドだけを更新する" do
         patch studio_idea_path(studio.slug, idea, field: "title"),
-              params: { idea: { title: "秋の名画座", body: "書き換えない本文" } },
-              headers: turbo_stream_headers
+          params: { idea: { title: "秋の名画座", body: "書き換えない本文" } },
+          headers: turbo_stream_headers
 
         idea.reload
-        expect([ idea.title, idea.body ]).to eq [ "秋の名画座", "名画座の夏の特集を回る" ]
+        expect([idea.title, idea.body]).to eq ["秋の名画座", "名画座の夏の特集を回る"]
       end
 
       it "更新したセルを、Turbo Stream で表示に戻す" do

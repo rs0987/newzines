@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe "公開サイトの ZINE", type: :request do
@@ -11,7 +13,7 @@ RSpec.describe "公開サイトの ZINE", type: :request do
       get zines_path
 
       titles = Nokogiri::HTML(response.body).css("h3").map(&:text)
-      expect(titles).to eq [ "映画の夏", "映画の春" ]
+      expect(titles).to eq ["映画の夏", "映画の春"]
     end
 
     it "未発行の ZINE は表示しない" do
@@ -30,19 +32,19 @@ RSpec.describe "公開サイトの ZINE", type: :request do
       get zine_path(zine)
 
       html = Nokogiri::HTML(response.body)
-      expect([ html.at_css("h1").text.squish, html.at_css("h1").next_element.text.squish ]).to eq [ "映画の夏", "夏に観たい名作を紹介します" ]
+      expect([html.at_css("h1").text.squish, html.at_css("h1").next_element.text.squish]).to eq ["映画の夏", "夏に観たい名作を紹介します"]
     end
 
     it "ページを並び順のとおりに表示する" do
       zine = create(:zine, studio:, title: "映画の夏", published_at: Time.current)
       second_page = create(:page, zine:, title: "秋の名画座", status: :confirmed)
       first_page = create(:page, zine:, title: "夏の名画座", status: :confirmed)
-      zine.sort_pages([ first_page.id, second_page.id ])
+      zine.sort_pages([first_page.id, second_page.id])
 
       get zine_path(zine)
 
       titles = Nokogiri::HTML(response.body).css("h2").map(&:text)
-      expect(titles).to eq [ "夏の名画座", "秋の名画座" ]
+      expect(titles).to eq ["夏の名画座", "秋の名画座"]
     end
 
     it "もくじに、各ページへのリンクを表示する" do
@@ -63,8 +65,8 @@ RSpec.describe "公開サイトの ZINE", type: :request do
       get zine_path(zine)
 
       colophon = Nokogiri::HTML(response.body).at_css("section[aria-label='奥付']")
-      pairs = colophon.css("dt").map { |term| [ term.text.squish, term.next_element.text.squish ] }
-      expect(pairs).to eq [ [ "発行日", "2026-11-08" ], [ "スタジオ", "映画好きの集まり" ], [ "責任編集者", "writer01" ] ]
+      pairs = colophon.css("dt").map { |term| [term.text.squish, term.next_element.text.squish] }
+      expect(pairs).to eq [["発行日", "2026-11-08"], ["スタジオ", "映画好きの集まり"], ["責任編集者", "writer01"]]
     end
 
     it "未発行なら 404 を返す" do
