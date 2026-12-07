@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe Studios::InvitationPolicy do
   let(:studio) { create(:studio) }
 
-  permissions :new?, :create?, :cancel? do
+  permissions :new?, :cancel?, :create? do
     it "スタジオのオーナーには許可する" do
       writer = create(:studio_membership, studio:, role: :owner).writer
 
