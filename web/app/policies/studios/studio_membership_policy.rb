@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class Studios::StudioMembershipPolicy < Studios::ApplicationPolicy
   def update?
     studio_owner? && record.writer != user.writer
@@ -11,7 +13,7 @@ class Studios::StudioMembershipPolicy < Studios::ApplicationPolicy
 
   private
 
-    def studio_owner?
-      record.studio.studio_memberships.exists?(writer: user.writer, role: :owner)
-    end
+  def studio_owner?
+    record.studio.studio_memberships.exists?(writer: user.writer, role: :owner)
+  end
 end

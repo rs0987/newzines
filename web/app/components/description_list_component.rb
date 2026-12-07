@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class DescriptionListComponent < ApplicationComponent
   renders_many :items, "ItemComponent"
 

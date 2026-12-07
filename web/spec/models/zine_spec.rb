@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe Zine, type: :model do
@@ -129,9 +131,9 @@ RSpec.describe Zine, type: :model do
       second_page = create(:page, zine:, title: "秋の名画座")
       third_page = create(:page, zine:, title: "冬の名画座")
 
-      zine.sort_pages([ third_page.id, first_page.id, second_page.id ])
+      zine.sort_pages([third_page.id, first_page.id, second_page.id])
 
-      expect(zine.pages.reload).to eq [ third_page, first_page, second_page ]
+      expect(zine.pages.reload).to eq [third_page, first_page, second_page]
     end
 
     it "別の ZINE のページが混ざっていたら、どのページも並べ替えない" do
@@ -140,9 +142,9 @@ RSpec.describe Zine, type: :model do
       other_zine_page = create(:page, zine: create(:zine, studio:), title: "読書の秋")
 
       expect {
-        zine.sort_pages([ second_page.id, other_zine_page.id, first_page.id ])
+        zine.sort_pages([second_page.id, other_zine_page.id, first_page.id])
       }.to raise_error(ActiveRecord::RecordNotFound)
-      expect(zine.pages.reload).to eq [ first_page, second_page ]
+      expect(zine.pages.reload).to eq [first_page, second_page]
     end
   end
 end

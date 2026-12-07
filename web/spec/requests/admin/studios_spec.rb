@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe "管理者サイトのスタジオ管理", type: :request do
@@ -71,7 +73,7 @@ RSpec.describe "管理者サイトのスタジオ管理", type: :request do
           get admin_studio_path(studio)
 
           html = Nokogiri::HTML(response.body)
-          expect(html.css("button[disabled]").map { |button| button.text.squish }).to eq [ "編集", "オーナーを招待", "削除" ]
+          expect(html.css("button[disabled]").map { |button| button.text.squish }).to eq ["編集", "オーナーを招待", "削除"]
         end
       end
 

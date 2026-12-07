@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class Studios::RegistrationsController < ApplicationController
   layout "studio"
 
@@ -30,7 +32,7 @@ class Studios::RegistrationsController < ApplicationController
 
   private
 
-    def account_params
-      params.expect(account: %i[username password])
-    end
+  def account_params
+    params.expect(account: %i[username password])
+  end
 end

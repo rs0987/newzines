@@ -1,17 +1,10 @@
-# Omakase Ruby styling for Rails
-inherit_gem: { rubocop-rails-omakase: rubocop.yml }
+# Shopify Ruby styling [https://shopify.github.io/ruby-style-guide/]
+inherit_gem: { rubocop-shopify: rubocop.yml }
 
-# Overwrite or add rules to create your own house style
-#
-# # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
-# Layout/SpaceInsideArrayLiteralBrackets:
-#   Enabled: false
+inherit_mode:
+  merge:
+    - Exclude
 
-Layout/InitialIndentation:
-  Enabled: true
-
-Layout/IndentationWidth:
-  Enabled: true
-
-Layout/IndentationConsistency:
-  Enabled: true
+AllCops:
+  Exclude:
+    - db/*schema.rb

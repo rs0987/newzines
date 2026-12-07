@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class Studios::InvitationPolicy < Studios::ApplicationPolicy
   def create?
     studio_owner?
@@ -15,7 +17,7 @@ class Studios::InvitationPolicy < Studios::ApplicationPolicy
 
   private
 
-    def studio_owner?
-      record.studio.studio_memberships.exists?(writer: user.writer, role: :owner)
-    end
+  def studio_owner?
+    record.studio.studio_memberships.exists?(writer: user.writer, role: :owner)
+  end
 end

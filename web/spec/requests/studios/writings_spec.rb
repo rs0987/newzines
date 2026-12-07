@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe "スタジオサイトのページ内容編集", type: :request do
@@ -60,7 +62,7 @@ RSpec.describe "スタジオサイトのページ内容編集", type: :request d
           patch studio_zine_page_writing_path(studio.slug, zine, page), params: valid_params
 
           page.reload
-          expect([ page.title, page.body ]).to eq [ "夏の名画座", "夏に観たい映画を集めました。" ]
+          expect([page.title, page.body]).to eq ["夏の名画座", "夏に観たい映画を集めました。"]
         end
 
         it "ページの詳細画面にリダイレクトする" do

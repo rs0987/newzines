@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe Studios::IdeaPolicy do
@@ -25,7 +27,7 @@ RSpec.describe Studios::IdeaPolicy do
 
       ideas = described_class::Scope.new(writer.account, Idea).resolve
 
-      expect(ideas.map(&:title)).to eq [ "所属するスタジオのネタ" ]
+      expect(ideas.map(&:title)).to eq ["所属するスタジオのネタ"]
     end
   end
 end

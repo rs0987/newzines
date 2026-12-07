@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe TextAreaFieldComponent, type: :component do
@@ -19,7 +21,7 @@ RSpec.describe TextAreaFieldComponent, type: :component do
 
     html = render_inline(described_class.new(form, :description, maxlength: 200, rows: 4))
 
-    expect([ html.at_css("textarea")["maxlength"], html.at_css("textarea")["rows"] ]).to eq [ "200", "4" ]
+    expect([html.at_css("textarea")["maxlength"], html.at_css("textarea")["rows"]]).to eq ["200", "4"]
   end
 
   it "渡した class を、標準の class に足す" do

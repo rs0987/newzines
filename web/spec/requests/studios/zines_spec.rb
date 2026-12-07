@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe "スタジオサイトの ZINE 管理", type: :request do
@@ -81,7 +83,7 @@ RSpec.describe "スタジオサイトの ZINE 管理", type: :request do
           post studio_zines_path(studio.slug), params: valid_params
 
           zine = studio.zines.find_by(title: "映画の夏")
-          expect([ zine.description, zine.editor ]).to eq [ "夏に観たい映画を集めました", writer ]
+          expect([zine.description, zine.editor]).to eq ["夏に観たい映画を集めました", writer]
         end
 
         it "作成した ZINE の詳細画面にリダイレクトする" do
@@ -146,7 +148,7 @@ RSpec.describe "スタジオサイトの ZINE 管理", type: :request do
           patch studio_zine_path(studio.slug, zine), params: valid_params
 
           zine.reload
-          expect([ zine.title, zine.description, zine.editor, zine.theme_color ]).to eq [ "映画の秋", "秋に観たい映画を集めました", other_writer, "abyss" ]
+          expect([zine.title, zine.description, zine.editor, zine.theme_color]).to eq ["映画の秋", "秋に観たい映画を集めました", other_writer, "abyss"]
         end
 
         it "ZINE の詳細画面にリダイレクトする" do
@@ -189,7 +191,7 @@ RSpec.describe "スタジオサイトの ZINE 管理", type: :request do
       it "303 で ZINE 一覧にリダイレクトする" do
         delete studio_zine_path(studio.slug, zine)
 
-        expect([ response.status, response.location ]).to eq [ 303, studio_zines_url(studio.slug) ]
+        expect([response.status, response.location]).to eq [303, studio_zines_url(studio.slug)]
       end
     end
   end

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe "スタジオサイトのメンバー招待", type: :request do
@@ -24,7 +26,7 @@ RSpec.describe "スタジオサイトのメンバー招待", type: :request do
         get studio_invitations_path(studio.slug)
 
         usernames = Nokogiri::HTML(response.body).css("table#invitations tbody tr td:first-child").map { |cell| cell.text.squish }
-        expect(usernames).to eq [ "writer02" ]
+        expect(usernames).to eq ["writer02"]
       end
 
       it "招待が無ければ、無いことを表示する" do
@@ -129,7 +131,7 @@ RSpec.describe "スタジオサイトのメンバー招待", type: :request do
         it "303 で招待一覧にリダイレクトする" do
           patch cancel_studio_invitation_path(studio.slug, invitation)
 
-          expect([ response.status, response.location ]).to eq [ 303, studio_invitations_url(studio.slug) ]
+          expect([response.status, response.location]).to eq [303, studio_invitations_url(studio.slug)]
         end
       end
 

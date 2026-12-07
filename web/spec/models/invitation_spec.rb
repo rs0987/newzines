@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe Invitation, type: :model do
@@ -229,7 +231,7 @@ RSpec.describe Invitation, type: :model do
 
         account = invitation.accept(password: "a" * 15)
 
-        expect([ account.persisted?, account.errors.of_kind?(:password, :too_short) ]).to eq [ false, true ]
+        expect([account.persisted?, account.errors.of_kind?(:password, :too_short)]).to eq [false, true]
       end
 
       it "招待を受諾待ちのままにする" do

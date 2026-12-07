@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class InvitationStatusBadgeComponent < ApplicationComponent
   STATUSES = {
     pending: { label: "受諾待ち", color: "badge-info" },
@@ -12,11 +14,11 @@ class InvitationStatusBadgeComponent < ApplicationComponent
 
   private
 
-    def label
-      STATUSES.fetch(@status)[:label]
-    end
+  def label
+    STATUSES.fetch(@status)[:label]
+  end
 
-    def color
-      STATUSES.fetch(@status)[:color]
-    end
+  def color
+    STATUSES.fetch(@status)[:color]
+  end
 end

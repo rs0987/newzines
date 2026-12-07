@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe IdeaListComponent, type: :component do
@@ -62,8 +64,8 @@ RSpec.describe IdeaListComponent, type: :component do
         "ネタの行"
       end
 
-      links = html.css("nav[aria-label='タブの切り替え'] a").map { |link| [ link.text, link["href"] ] }
-      expect(links).to eq [ [ "一覧", "/studios/cinema01/ideas" ], [ "アーカイブ", "/studios/cinema01/ideas/archived" ] ]
+      links = html.css("nav[aria-label='タブの切り替え'] a").map { |link| [link.text, link["href"]] }
+      expect(links).to eq [["一覧", "/studios/cinema01/ideas"], ["アーカイブ", "/studios/cinema01/ideas/archived"]]
     end
 
     it "current を指定したタブを、今いるページとして示す" do

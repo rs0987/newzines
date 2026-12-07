@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class ArchivedIdeaItemComponent < ApplicationComponent
   def initialize(idea:)
     @idea = idea
@@ -5,7 +7,7 @@ class ArchivedIdeaItemComponent < ApplicationComponent
 
   private
 
-    def confirm_message
-      "「#{@idea.title.presence || "タイトルなし"}」を削除します。よろしいですか？"
-    end
+  def confirm_message
+    "「#{@idea.title.presence || "タイトルなし"}」を削除します。よろしいですか？"
+  end
 end

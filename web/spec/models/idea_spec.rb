@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe Idea, type: :model do
@@ -17,7 +19,7 @@ RSpec.describe Idea, type: :model do
 
       ideas = described_class.unarchived
 
-      expect(ideas.map(&:title)).to eq [ "一覧のネタ" ]
+      expect(ideas.map(&:title)).to eq ["一覧のネタ"]
     end
   end
 
@@ -28,7 +30,7 @@ RSpec.describe Idea, type: :model do
 
       ideas = described_class.archived
 
-      expect(ideas.map(&:title)).to eq [ "アーカイブしたネタ" ]
+      expect(ideas.map(&:title)).to eq ["アーカイブしたネタ"]
     end
   end
 

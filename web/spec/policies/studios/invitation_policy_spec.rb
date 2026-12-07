@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe Studios::InvitationPolicy do
@@ -31,7 +33,7 @@ RSpec.describe Studios::InvitationPolicy do
 
       invitations = described_class::Scope.new(writer.account, Invitation).resolve
 
-      expect(invitations.map(&:username)).to eq [ "writer01" ]
+      expect(invitations.map(&:username)).to eq ["writer01"]
     end
   end
 end

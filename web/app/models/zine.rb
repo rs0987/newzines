@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class Zine < ApplicationRecord
   include NormalizesLineBreaks
 
@@ -23,7 +25,7 @@ class Zine < ApplicationRecord
   normalizes_line_breaks :description
 
   validates :title, presence: true,
-                    length: { maximum: 30 }
+    length: { maximum: 30 }
   validates :description, length: { maximum: 200 }
   validate :editor_must_be_studio_member
 
@@ -45,9 +47,9 @@ class Zine < ApplicationRecord
 
   private
 
-    def editor_must_be_studio_member
-      return if studio.nil? || editor.nil?
+  def editor_must_be_studio_member
+    return if studio.nil? || editor.nil?
 
-      errors.add(:editor, :not_studio_member) unless studio.studio_memberships.exists?(writer: editor)
-    end
+    errors.add(:editor, :not_studio_member) unless studio.studio_memberships.exists?(writer: editor)
+  end
 end

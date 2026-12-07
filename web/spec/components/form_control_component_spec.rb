@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe FormControlComponent, type: :component do
@@ -85,7 +87,7 @@ RSpec.describe FormControlComponent, type: :component do
         form.text_field(:name, aria: control.aria)
       end
 
-      expect([ html.at_css("#studio_name_error"), html.at_css("input")["aria-invalid"] ]).to eq [ nil, nil ]
+      expect([html.at_css("#studio_name_error"), html.at_css("input")["aria-invalid"]]).to eq [nil, nil]
     end
   end
 end

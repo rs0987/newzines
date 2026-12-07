@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe TextFieldComponent, type: :component do
@@ -19,7 +21,7 @@ RSpec.describe TextFieldComponent, type: :component do
 
     html = render_inline(described_class.new(form, :name, required: true, maxlength: 30))
 
-    expect([ html.at_css("input")["required"], html.at_css("input")["maxlength"] ]).to eq [ "required", "30" ]
+    expect([html.at_css("input")["required"], html.at_css("input")["maxlength"]]).to eq ["required", "30"]
   end
 
   it "渡した class を、標準の class に足す" do

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe FieldsetComponent, type: :component do
@@ -11,7 +13,7 @@ RSpec.describe FieldsetComponent, type: :component do
     html = render_inline(described_class.new(form, :title, legend: "題名")) { "選択肢" }
 
     legend = html.at_css("fieldset > legend")
-    expect([ legend.text, legend.next_sibling.text.squish ]).to eq [ "題名", "選択肢" ]
+    expect([legend.text, legend.next_sibling.text.squish]).to eq ["題名", "選択肢"]
   end
 
   it "legend を渡さないと、属性名の翻訳を見出しにする" do
@@ -28,7 +30,7 @@ RSpec.describe FieldsetComponent, type: :component do
 
       html = render_inline(described_class.new(form, :title, hint: "30 文字まで。")) { "選択肢" }
 
-      expect([ html.at_css("fieldset")["aria-describedby"], html.at_css("#zine_title_hint").text ]).to eq [ "zine_title_hint", "30 文字まで。" ]
+      expect([html.at_css("fieldset")["aria-describedby"], html.at_css("#zine_title_hint").text]).to eq ["zine_title_hint", "30 文字まで。"]
     end
 
     it "渡さないと表示しない" do
@@ -36,7 +38,7 @@ RSpec.describe FieldsetComponent, type: :component do
 
       html = render_inline(described_class.new(form, :title)) { "選択肢" }
 
-      expect([ html.at_css("#zine_title_hint"), html.at_css("fieldset")["aria-describedby"] ]).to eq [ nil, nil ]
+      expect([html.at_css("#zine_title_hint"), html.at_css("fieldset")["aria-describedby"]]).to eq [nil, nil]
     end
   end
 
@@ -48,7 +50,7 @@ RSpec.describe FieldsetComponent, type: :component do
 
       html = render_inline(described_class.new(form, :title)) { "選択肢" }
 
-      expect([ html.at_css("fieldset")["aria-describedby"], html.at_css("#zine_title_error").text.squish ]).to eq [ "zine_title_error", "タイトルを入力してください" ]
+      expect([html.at_css("fieldset")["aria-describedby"], html.at_css("#zine_title_error").text.squish]).to eq ["zine_title_error", "タイトルを入力してください"]
     end
   end
 end

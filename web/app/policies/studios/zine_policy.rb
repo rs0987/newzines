@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class Studios::ZinePolicy < Studios::ApplicationPolicy
   def show?
     studio_member?
@@ -31,11 +33,11 @@ class Studios::ZinePolicy < Studios::ApplicationPolicy
 
   private
 
-    def zine_editor?
-      record.editor == user.writer
-    end
+  def zine_editor?
+    record.editor == user.writer
+  end
 
-    def studio_member?
-      record.studio.studio_memberships.exists?(writer: user.writer)
-    end
+  def studio_member?
+    record.studio.studio_memberships.exists?(writer: user.writer)
+  end
 end

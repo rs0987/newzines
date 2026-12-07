@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class Invitation < ApplicationRecord
   class NotPendingError < StandardError; end
 
@@ -20,12 +22,14 @@ class Invitation < ApplicationRecord
   scope :accepted, -> { where.not(accepted_at: nil) }
   scope :pending, -> { where(accepted_at: nil, canceled_at: nil).where(expires_at: Time.current..) }
 
-  def self.find_by_token(token)
-    find_by(token_digest: digest(token))
-  end
+  class << self
+    def find_by_token(token)
+      find_by(token_digest: digest(token))
+    end
 
-  def self.digest(token)
-    Digest::SHA256.hexdigest(token)
+    def digest(token)
+      Digest::SHA256.hexdigest(token)
+    end
   end
 
   def status
@@ -84,15 +88,15 @@ class Invitation < ApplicationRecord
 
   private
 
-    def issue_token
-      @token = SecureRandom.urlsafe_base64(32)
-      self.token_digest = self.class.digest(@token)
-    end
+  def issue_token
+    @token = SecureRandom.urlsafe_base64(32)
+    self.token_digest = self.class.digest(@token)
+  end
 
-    def username_not_reserved
-      return if username.blank?
+  def username_not_reserved
+    return if username.blank?
 
-      reserved = Invitation.pending.or(Invitation.accepted).where(username:)
-      errors.add(:username, :taken) if reserved.exists?
-    end
+    reserved = Invitation.pending.or(Invitation.accepted).where(username:)
+    errors.add(:username, :taken) if reserved.exists?
+  end
 end

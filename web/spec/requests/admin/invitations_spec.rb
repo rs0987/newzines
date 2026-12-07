@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe "管理者サイトの招待管理", type: :request do
@@ -30,7 +32,7 @@ RSpec.describe "管理者サイトの招待管理", type: :request do
           get admin_studio_invitations_path(studio)
 
           html = Nokogiri::HTML(response.body)
-          expect(html.css("button[disabled]").map { |button| button.text.squish }).to eq [ "オーナーを招待", "キャンセル" ]
+          expect(html.css("button[disabled]").map { |button| button.text.squish }).to eq ["オーナーを招待", "キャンセル"]
         end
       end
 
@@ -129,7 +131,7 @@ RSpec.describe "管理者サイトの招待管理", type: :request do
             post admin_studio_invitations_path(studio), params: valid_params
 
             invitation = Invitation.find_by(username: "writer01")
-            expect([ invitation.studio, invitation.inviter, invitation.role ]).to eq [ studio, administrator, "owner" ]
+            expect([invitation.studio, invitation.inviter, invitation.role]).to eq [studio, administrator, "owner"]
           end
 
           it "招待 URL をコピーできる画面を表示する" do
@@ -208,7 +210,7 @@ RSpec.describe "管理者サイトの招待管理", type: :request do
           it "303 で招待一覧にリダイレクトする" do
             patch cancel_admin_studio_invitation_path(studio, invitation)
 
-            expect([ response.status, response.location ]).to eq [ 303, admin_studio_invitations_url(studio) ]
+            expect([response.status, response.location]).to eq [303, admin_studio_invitations_url(studio)]
           end
         end
 
@@ -224,7 +226,7 @@ RSpec.describe "管理者サイトの招待管理", type: :request do
           it "303 で招待一覧にリダイレクトする" do
             patch cancel_admin_studio_invitation_path(studio, invitation)
 
-            expect([ response.status, response.location ]).to eq [ 303, admin_studio_invitations_url(studio) ]
+            expect([response.status, response.location]).to eq [303, admin_studio_invitations_url(studio)]
           end
         end
       end

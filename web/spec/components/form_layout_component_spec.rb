@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe FormLayoutComponent, type: :component do
@@ -14,7 +16,7 @@ RSpec.describe FormLayoutComponent, type: :component do
       "入力欄"
     end
 
-    expect(html.at_css(".card-actions").text.split).to eq [ "キャンセル", "保存" ]
+    expect(html.at_css(".card-actions").text.split).to eq ["キャンセル", "保存"]
   end
 
   it "action を渡さないと、action の欄を表示しない" do

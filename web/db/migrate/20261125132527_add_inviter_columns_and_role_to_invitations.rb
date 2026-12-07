@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class AddInviterColumnsAndRoleToInvitations < ActiveRecord::Migration[8.1]
   def change
     change_table :invitations do |t|

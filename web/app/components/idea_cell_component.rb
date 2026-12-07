@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class IdeaCellComponent < ApplicationComponent
   def initialize(idea:, field:, editing: false)
     unless Idea::EDITABLE_ATTRIBUTES.include?(field)
@@ -11,23 +13,23 @@ class IdeaCellComponent < ApplicationComponent
 
   private
 
-    def frame_id
-      dom_id(@idea, @field)
-    end
+  def frame_id
+    dom_id(@idea, @field)
+  end
 
-    def label
-      Idea.human_attribute_name(@field)
-    end
+  def label
+    Idea.human_attribute_name(@field)
+  end
 
-    def value
-      @idea.public_send(@field)
-    end
+  def value
+    @idea.public_send(@field)
+  end
 
-    def edit_path
-      edit_studio_idea_path(@idea.studio.slug, @idea, field: @field)
-    end
+  def edit_path
+    edit_studio_idea_path(@idea.studio.slug, @idea, field: @field)
+  end
 
-    def update_path
-      studio_idea_path(@idea.studio.slug, @idea, field: @field)
-    end
+  def update_path
+    studio_idea_path(@idea.studio.slug, @idea, field: @field)
+  end
 end

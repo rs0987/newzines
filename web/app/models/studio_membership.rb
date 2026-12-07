@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class StudioMembership < ApplicationRecord
   belongs_to :studio
   belongs_to :writer
