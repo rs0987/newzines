@@ -7,6 +7,44 @@ plugins:
   - rubocop-rspec
   - rubocop-rspec_rails
 
+# Pundit の permissions ブロックも、describe と同じくテストのまとまりとして扱わせる（これを書かないとただのメソッドとして扱われる）
+RSpec:
+  Language:
+    ExampleGroups:
+      Regular:
+        - permissions
+
+# Invitation.find_by_token は、トークンのハッシュ値で探す自前のメソッドで、Rails の動的なファインダーではないため
+Rails/DynamicFindBy:
+  AllowedMethods:
+    - find_by_sql # 初期値。上書きで消えないように残す
+    - find_by_token_for # 初期値。上書きで消えないように残す
+    - find_by_token
+
+# 委譲できるメソッドだけが delegate に変わり、同じ処理を def で書いたメソッドと並ぶと読みにくくなるため
+Rails/Delegate:
+  Enabled: false
+
+# 英語の when / with で始まることを前提にしたルールで、条件が文末に来る日本語には合わないため
+RSpec/ContextWording:
+  Enabled: false
+
+# リクエストスペックでは、エンドポイントの下にログイン・ロール・入力の条件が重なるため
+RSpec/NestedGroups:
+  Max: 5
+
+# リクエストスペックでは、スタジオ・ライター・ZINE などの共通の前提に、操作する対象とパラメータが重なるため
+RSpec/MultipleMemoizedHelpers:
+  Max: 6
+
+# 準備を let や before に追い出すより、1 つの it の中で前提が読めるほうを優先するため
+RSpec/ExampleLength:
+  Enabled: false
+
+# 例外が起きたことと、そのときデータが変わっていないことのように、1 つの振る舞いを 2 つの面から確かめたいときがあるため
+RSpec/MultipleExpectations:
+  Max: 2
+
 inherit_mode:
   merge:
     - Exclude
