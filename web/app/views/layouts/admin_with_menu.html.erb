@@ -13,12 +13,12 @@
           type="button"
           aria-label="管理メニュー"
           aria-controls="admin-menu-panel"
-          class="btn btn-square btn-ghost"
+          class="btn btn-ghost text-xs"
           data-controller="drawer"
           data-drawer-id-value="admin-menu"
           data-action="drawer#toggle"
         >
-          <%= component :hamburger_icon, size: :lg %>
+          <%= component :hamburger_icon, size: :lg %> メニュー
         </button>
 
         <%= link_to "NewZINES 管理者サイト", admin_root_path, class: "font-bold" %>
