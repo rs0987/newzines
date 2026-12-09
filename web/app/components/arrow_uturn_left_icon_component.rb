@@ -1,4 +1,4 @@
 # frozen_string_literal: true
 
-class ArrowUturnLeftIconComponent < ApplicationComponent
+class ArrowUturnLeftIconComponent < IconComponent
 end

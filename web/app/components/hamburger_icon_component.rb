@@ -1,4 +1,4 @@
 # frozen_string_literal: true
 
-class HamburgerIconComponent < ApplicationComponent
+class HamburgerIconComponent < IconComponent
 end

@@ -18,7 +18,7 @@
           data-drawer-id-value="studio-menu"
           data-action="drawer#toggle"
         >
-          <%= component :hamburger_icon %>
+          <%= component :hamburger_icon, size: :lg %>
         </button>
 
         <%= link_to @studio.name, studio_root_path(@studio.slug), class: "text-lg font-bold" %>
