@@ -13,15 +13,15 @@
           type="button"
           aria-label="スタジオメニュー"
           aria-controls="studio-menu-panel"
-          class="btn btn-square btn-ghost"
+          class="btn btn-ghost text-xs"
           data-controller="drawer"
           data-drawer-id-value="studio-menu"
           data-action="drawer#toggle"
         >
-          <%= component :hamburger_icon, size: :lg %>
+          <%= component :hamburger_icon, size: :lg %> メニュー
         </button>
 
-        <%= link_to @studio.name, studio_root_path(@studio.slug), class: "text-lg font-bold" %>
+        <%= link_to @studio.name, studio_root_path(@studio.slug), class: "font-bold" %>
       </div>
 
       <div class="px-4 pb-8 md:px-8">

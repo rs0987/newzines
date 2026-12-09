@@ -37,15 +37,15 @@
             type="button"
             aria-label="メニュー"
             aria-controls="reader-menu-panel"
-            class="btn btn-square btn-ghost"
+            class="btn btn-ghost text-xs"
             data-controller="drawer"
             data-drawer-id-value="reader-menu"
             data-action="drawer#toggle"
           >
-            <%= component :hamburger_icon, size: :lg %>
+            <%= component :hamburger_icon, size: :lg %> メニュー
           </button>
 
-          <%= link_to "NewZINES", root_path, class: "text-lg font-bold" %>
+          <%= link_to "NewZINES", root_path, class: "font-bold" %>
         </div>
 
         <%= tag.main data: { theme: content_for(:theme) }, class: "flex-1 bg-base-100 text-base-content" do %>
