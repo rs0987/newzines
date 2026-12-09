@@ -1,4 +1,4 @@
 # frozen_string_literal: true
 
-class GripIconComponent < ApplicationComponent
+class GripIconComponent < IconComponent
 end
