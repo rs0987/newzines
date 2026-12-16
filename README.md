@@ -1,5 +1,7 @@
 # NewZINES
 
+https://newzines.onrender.com
+
 **テーマで集まって1冊を作る**
 
 NewZINES は、テーマのもとに書き手が集まって ZINE を作るサービスです。
